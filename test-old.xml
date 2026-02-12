@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Procedures>
+    <OriginProcedure pName="商業登記電子証明書の発行申請の取下げ" pid="001000012030001f0001r3q-b2vw-jzvd-46lh-ap118zgnkj5m001" selected="no">
+    <FormItems>
+		<FormItem category="" id="879b8d15-b2f7-4534-8a8d-e1df7d243f43" required="no" std-code="">
+			<Subject display-subject="取下項目 被取下申請番号" std-display-subject="" std-subject="" system-subject="">取下項目 被取下申請番号</Subject>
+			<Guidance>申請の申請番号を半角数字１７桁で入力してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="NnVBSTgcVEnmVK5u" blank="no" char-type="013" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="8566016c-b413-4635-8524-6ce8c1f428d4" mail-address="no" max-decimal="" max-digits="17" max-integer="" max-range="" min-decimal="" min-digits="17" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">被取下申請番号</Label>
+					<Comment><![CDATA[被取下申請番号]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="151a32fe-1e60-42bf-9e74-8bff7601f25d" required="no" std-code="">
+			<Subject display-subject="取下項目 取下の事由" std-display-subject="" std-subject="" system-subject="">取下項目 取下の事由</Subject>
+			<Guidance>取下の事由を全角文字で入力してください（例：書類補正のため）。\n複数の記述を行う場合は、全角空白、改行を適宜挿入してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="zVh4XTWwU58bKV6C" blank="no" char-type="001,032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="7faed13b-ea7a-447a-8ea6-72e321bc6801" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="textarea" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">取下の事由</Label>
+					<Comment><![CDATA[取下の事由]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="efc47100-493e-4272-9cf3-bca036fe235b" required="no" std-code="">
+			<Subject display-subject="取下項目 取下年月日" std-display-subject="" std-subject="" system-subject="">取下項目 取下年月日</Subject>
+			<Guidance>取下書を提出する年月日を選択してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="xSNXawhxV2h6npeX" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="012701" id="92fbde8e-28aa-430f-9297-a0103f1f0d9c" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">年</Label>
+					<Comment><![CDATA[年]]></Comment>
+					<Options auto-generate="year_range:-5:5"/>
+				</Fragment>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="4c5N37sSJha2M3XW" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="012701" id="492fdfcf-86dd-4964-9d4b-8f46ca44521c" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">月</Label>
+					<Comment><![CDATA[月]]></Comment>
+					<Options auto-generate="month"/>
+				</Fragment>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="PfbEzNnnhMXhMZMg" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="012701" id="0bcdf959-2db5-44fa-b0e1-734c29532e4a" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">日</Label>
+					<Comment><![CDATA[日]]></Comment>
+					<Options auto-generate="day"/>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="56adf504-a929-4d6e-ad95-56fcda176aa7" required="no" std-code="">
+			<Subject display-subject="取下項目 取下人情報 氏名" std-display-subject="" std-subject="" system-subject="">取下項目 取下人情報 氏名</Subject>
+			<Guidance>取下人となる会社（取り下げる申請の申請人）の代表者の氏名を全角文字で入力してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="U4hPdDd6KCDCeLbd" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="bd3993b7-810d-4f8a-a3a0-84d1a89029ae" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">氏名</Label>
+					<Comment><![CDATA[氏名]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="64460b9f-bef8-4855-b724-1f09b24dfabe" required="no" std-code="">
+			<Subject display-subject="取下項目 代理人情報 住所" std-display-subject="" std-subject="" system-subject="">取下項目 代理人情報 住所</Subject>
+			<Guidance>代理人の住所を全角文字で入力してください。\n取下人となる会社（取り下げる申請の申請人）の代表者が提出する場合は、入力は不要です。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="AVYJvBWAJuTnSUHE" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="d30fe983-53da-4098-af7b-1238af4b9c7c" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">都道府県</Label>
+					<Comment><![CDATA[都道府県]]></Comment>
+				</Fragment>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="CWWAJYHd6hcDC8sc" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="26c62e10-e239-4b82-9ece-b2a4caafb937" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">市区町村</Label>
+					<Comment><![CDATA[市区町村]]></Comment>
+				</Fragment>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="ZPyDy65srfysXx5D" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="b0edd2e6-a4cc-4f05-ac2a-0ebc09738c47" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">番地以下</Label>
+					<Comment><![CDATA[番地以下]]></Comment>
+				</Fragment>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="aWYzP2LYLhypYtya" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="fb8c2dc8-e6e4-4d53-a699-172bace4fa39" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">それ以降の住所</Label>
+					<Comment><![CDATA[それ以降の住所]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="c694f92d-a6cc-4617-a04f-827464703051" required="no" std-code="">
+			<Subject display-subject="取下項目 代理人情報 氏名" std-display-subject="" std-subject="" system-subject="">取下項目 代理人情報 氏名</Subject>
+			<Guidance>代理人の氏名を全角文字で入力してください。\n取下人となる会社（取り下げる申請の申請人）の代表者が提出する場合は、入力は不要です。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="VUJ73hAMhzafrESb" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="4458c8f9-3015-4ef4-a0c6-e0d55ff74574" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">氏名</Label>
+					<Comment><![CDATA[氏名]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="8ba7a8da-7d24-4c63-9e52-9ae7a35fc43b" required="no" std-code="">
+			<Subject display-subject="申請先情報" std-display-subject="" std-subject="" system-subject="">申請先情報</Subject>
+			<Guidance>申請先登記所を設定してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="" aggregate2="" aggregate3="" area-id="AFSWBtkTFNAxDfVp" blank="no" char-type="032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="ece69ab8-600d-45d3-945b-2f4b220c38c3" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="yes" takeover-hidden="no" tel-number="no" type="text" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">申請先登記所</Label>
+					<Comment><![CDATA[申請先登記所]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="042cc8e7-69b1-4d33-9f17-ca8cc61e1921" required="no" std-code="">
+			<Subject display-subject="委任状 委任事項" std-display-subject="" std-subject="" system-subject="">委任状 委任事項</Subject>
+			<Guidance>委任する事項を全角で入力してください（例：１．申請の取下げ、手数料の償還手続及びその受領の件）。\n複数の記述を行う場合は、全角空白、改行を適宜挿入してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="6dudhCRHHTWxpHee" blank="no" char-type="001,032" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="65835b43-6ae0-4263-9f34-d70c85d96bde" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="textarea" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">委任事項</Label>
+					<Comment><![CDATA[委任事項]]></Comment>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+		<FormItem category="" id="8293e1ac-be83-4318-9c48-ce08c33b9235" required="no" std-code="">
+			<Subject display-subject="委任状 委任年月日" std-display-subject="" std-subject="" system-subject="">委任状 委任年月日</Subject>
+			<Guidance>委任する年月日を選択してください。</Guidance>
+			<Description/>
+			<Fragments>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="mZwK87Z24UPLUbSx" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="ce6c8731-6b5c-4e84-8127-4abc732e6e4a" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">年1</Label>
+					<Comment><![CDATA[年]]></Comment>
+					<Options auto-generate="year_range:-5:5"/>
+				</Fragment>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="56zMDbRDUyJAksZx" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="b2293e0e-94e4-4edf-91e8-7ce712ffaed6" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">月2</Label>
+					<Comment><![CDATA[月]]></Comment>
+					<Options auto-generate="month"/>
+				</Fragment>
+				<Fragment aggregate1="yes" aggregate2="" aggregate3="" area-id="Ubfe8m6fERvaazkE" blank="no" char-type="" check-digit="no" check-digit-hoken="no" check-digit-hork="no" check-digit-jigyousyo="no" check-digit-kojin="no" decimal="no" frame-id="" group="" id="8c73e729-9d69-423d-b06c-c0fe9d65e86c" mail-address="no" max-decimal="" max-digits="" max-integer="" max-range="" min-decimal="" min-digits="" min-integer="" min-range="" number="no" placeholder="" post-code="no" required="no" takeover-hidden="no" tel-number="no" type="select" unit-label="">
+					<Codes/>
+					<CharLimit/>
+					<RelationalRules/>
+					<Label display-label="" system-label="">日3</Label>
+					<Comment><![CDATA[日]]></Comment>
+					<Options auto-generate="day"/>
+				</Fragment>
+			</Fragments>
+		</FormItem>
+	</FormItems>
+  </OriginProcedure>
+</Procedures>
+

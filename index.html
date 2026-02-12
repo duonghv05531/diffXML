@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML Procedure Comparison Tool</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 20px; line-height: 1.5; background-color: #f9f9f9; }
+        h1 { color: #333; margin-bottom: 20px; }
+        
+        /* Input Section Styles */
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #555;
+        }
+        input[type="file"] {
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 4px;
+            background: #fff;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #1d4ed8; }
+        
+        /* Tab Navigation Styles */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+        .tab:hover {
+            color: #2563eb;
+            background: #f3f4f6;
+        }
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Report Styles from previous report.html */
+        .procedure-card { background: white; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .row { padding: 12px 15px; display: flex; align-items: center; cursor: pointer; background: #fff; user-select: none; }
+        .row:hover { background: #f0f0f0; }
+        .header-row { cursor: default; }
+        .name { flex: 1; font-weight: 500; font-size: 1.05em; display: flex; align-items: center; gap: 8px; }
+        .copy-name-btn {
+            background: #edf2f7;
+            border: 1px solid #cbd5e0;
+            color: #4a5568;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.6;
+        }
+        .copy-name-btn:hover {
+            background: #e2e8f0;
+            color: #2d3748;
+            opacity: 1;
+        }
+        .copy-name-btn.copied {
+            background: #48bb78;
+            color: white;
+            border-color: #38a169;
+        }
+        .formitems-btn {
+            background: #667eea;
+            border: 1px solid #5a67d8;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.8;
+        }
+        .formitems-btn:hover {
+            background: #5a67d8;
+            opacity: 1;
+        }
+        .compare-formitem-btn {
+            background: #f59e0b;
+            border: 1px solid #d97706;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.8;
+        }
+        .compare-formitem-btn:hover {
+            background: #d97706;
+            opacity: 1;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 1200px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .formitems-comparison {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .formitems-column {
+            flex: 1;
+            min-width: 0;
+        }
+        .formitems-column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        .formitems-column-header .copy-list-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .formitems-column-header .copy-list-btn:hover {
+            background: #2d3748;
+        }
+        .formitems-column-header .copy-list-btn.copied {
+            background: #48bb78;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .modal-close {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .modal-close:hover {
+            background: #dc2626;
+        }
+        .formitem-search {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .formitem-search label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .formitem-search input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+        .formitem-search input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .search-result {
+            margin-top: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+            display: none;
+        }
+        .search-result.active {
+            display: block;
+        }
+        .search-result-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .search-result-version {
+            flex: 1;
+            padding: 8px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            text-align: center;
+        }
+        .search-result-version strong {
+            display: block;
+            color: #667eea;
+            font-size: 0.85em;
+            margin-bottom: 4px;
+        }
+        .search-result-version .index-number {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+        }
+        .search-result-version.not-found {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .search-result-version.not-found .index-number {
+            font-size: 1em;
+            font-weight: 600;
+        }
+        .formitem-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .formitem-list li {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .formitem-list li:hover {
+            background-color: #f9fafb;
+        }
+        .formitem-index {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+        .required-badge {
+            background: #dc2626;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+        .formitem-list li.item-added {
+            background-color: #d4edda;
+        }
+        .formitem-list li.item-removed {
+            background-color: #f8d7da;
+        }
+        .formitem-list li.item-same {
+            background-color: #fff;
+        }
+        .diff-summary {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .diff-summary h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.1em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .diff-section {
+            margin-bottom: 15px;
+        }
+        .diff-section h4 {
+            margin: 0 0 10px 0;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .diff-section h4 .badge-count {
+            background: #6b7280;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+        .diff-section.added h4 {
+            color: #166534;
+        }
+        .diff-section.added h4 .badge-count {
+            background: #16a34a;
+        }
+        .diff-section.removed h4 {
+            color: #991b1b;
+        }
+        .diff-section.removed h4 .badge-count {
+            background: #dc2626;
+        }
+        .diff-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .diff-list li {
+            padding: 6px 10px;
+            margin-bottom: 4px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .diff-section.added .diff-list li {
+            background: #d4edda;
+            color: #155724;
+        }
+        .diff-section.removed .diff-list li {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* All Procedures List Styles */
+        .procedure-code { 
+            background: #1e1e1e; 
+            color: #d4d4d4;
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .php-var { color: #9cdcfe; }
+        .php-const { color: #4fc1ff; }
+        .php-index { color: #b5cea8; }
+        .php-arrow { color: #569cd6; }
+        .php-string { color: #ce9178; }
+        /* Mode Toggle Styles */
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .mode-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .mode-option input {
+            cursor: pointer;
+        }
+        .copy-btn {
+            background: #4a5568;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .copy-btn:hover { background: #2d3748; }
+        
+        .badges { display: flex; gap: 8px; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .changed { background-color: #fee2e2; color: #991b1b; }
+        .inuse { background-color: #dcfce7; color: #166534; }
+        .new { background-color: #dbeafe; color: #1e40af; }
+        .deleted { background-color: #f3f4f6; color: #374151; }
+        
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        
+        .content-container { 
+            display: flex; 
+            border-top: 1px solid #eee; 
+            background: #fafafa; 
+            font-family: "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace; 
+            font-size: 12px;
+        }
+        
+        .split-col {
+            flex: 1;
+            min-width: 0;
+            overflow: auto;
+            max-height: 500px;
+            border-right: 1px solid #ddd;
+        }
+        .split-col:last-child {
+            border-right: none;
+        }
+        
+        .lines-wrapper {
+            display: inline-block;
+            min-width: 100%;
+        }
+
+        .col-header {
+            padding: 8px 10px;
+            background: #f1f5f9;
+            font-weight: bold;
+            color: #555;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .line { 
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0 10px; 
+            white-space: pre; 
+            min-height: 20px; 
+            line-height: 20px; 
+            border-bottom: 1px solid #e0e0e0; 
+        }
+        
+        .bg-added { background-color: #d4edda !important; color: #155724; } 
+        .bg-removed { background-color: #f8d7da !important; color: #721c24; } 
+        .bg-empty { background-color: #f8f9fa !important; min-height: 20px; }
+        .diff-same { color: #57606a; background-color: #fff; }
+        
+        .stats { margin-bottom: 20px; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1>XML Procedure Comparison Tool</h1>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('compare')">Compare</button>
+        <button class="tab" onclick="switchTab('all-procedures')">All Procedures</button>
+    </div>
+
+    <!-- Compare Tab Content -->
+    <div id="compare" class="tab-content active">
+        <div class="controls">
+            <div class="form-group">
+                <label for="newFile">New XML File</label>
+                <input type="file" id="newFile" accept=".xml">
+            </div>
+            <div class="form-group">
+                <label for="oldFile">Old XML File</label>
+                <input type="file" id="oldFile" accept=".xml">
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+                <button id="compareBtn">Compare Files</button>
+            </div>
+        </div>
+        
+        <div id="output"></div>
+    </div>
+
+    <!-- All Procedures Tab Content -->
+    <div id="all-procedures" class="tab-content">
+        <div class="controls">
+            <div class="form-group">
+                <label for="xmlFile">XML File</label>
+                <input type="file" id="xmlFile" accept=".xml">
+            </div>
+            <div class="form-group">
+                <label>Mode</label>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="procMode" value="UNIF" checked> UNIF
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="procMode" value="UAIF"> UAIF
+                    </label>
+                </div>
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+                <button id="loadProceduresBtn">Load Procedures</button>
+            </div>
+        </div>
+        
+        <div id="proceduresOutput"></div>
+    </div>
+
+
+<script>
+    // --- Logic Utilities ---
+    
+    // Default In-Use List (Embedded)
+    const DEFAULT_IN_USE = [
+        "法人設立届出",
+        "雇用保険の事業所設置の届出（令和４年６月以降手続き）",
+        "給与支払事務所等の開設等届出",
+        "源泉所得税の納期の特例の承認に関する申請",
+        "保険関係成立届（継続）（一元適用）",
+        "電子申告・納税等開始（変更等）届出（税理士代理提出・法人開始用）",
+        "設立登記の申請　※株式会社の定款認証同時申請用",
+        "設立登記の申請　※合名・合資・合同会社用及び株式会社の定款認証同時申請以外用",
+        "電磁的記録の認証の嘱託（定款認証）",
+        "設立登記申請の取下",
+        "執務の中止の請求（定款認証の取下げ等）",
+        "健康保険・厚生年金保険新規適用届（２０２２年１０月以降手続き）",
+        "法人設立・設置届（都道府県）（２０２３年４月以降手続き）",
+        "法人設立・設置届（市町村）（２０２３年４月以降手続き）",
+        "適格請求書発行事業者の登録申請（国内事業者用）（令和５年１０月以降手続き）",
+        "青色申告の承認申請（令和６年３月以降手続き）",
+        "健康保険・厚生年金保険新規適用届（２０２５年４月以降手続き）",
+    ];
+
+    function escapeHtml(text) {
+        return (text || '')
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // Helper: Parse Procedures using Regex
+    function parseProcedures(content) {
+        const procedures = {};
+        const regex = /<OriginProcedure pName="([^"]+)"[\s\S]*?<\/OriginProcedure>/g;
+        let match;
+        while ((match = regex.exec(content)) !== null) {
+            const pName = match[1];
+            const fullTag = match[0];
+            procedures[pName] = fullTag;
+        }
+        return procedures;
+    }
+
+    // Helper: Parse InUse List
+    // Tries to find an array in the file content.
+    function parseInUse(content) {
+        try {
+            // Remove module.exports or export default to separate the array
+            // Simple approach: Look for line starting with '[' and ending with ']' (roughly)
+            // Or just allow the JS content to be eval'd in a sandbox?
+            // Safer: Regex to find the array literal.
+            const match = content.match(/\[([\s\S]*?)\]/);
+            if (match) {
+                // Creates a function to return the array. 
+                // Using new Function is safer than eval but still powerful. 
+                // Since this is client-side and user provides file, it's generally accepted for tools.
+                const arrStr = match[0];
+                return new Function('return ' + arrStr)();
+            }
+        } catch (e) {
+            console.error("Failed to parse in-use list", e);
+        }
+        return [];
+    }
+
+    function diffLines(oldText, newText) {
+        // Line based diff
+        const oldLines = oldText ? oldText.split(/\r?\n/) : [];
+        const newLines = newText ? newText.split(/\r?\n/) : [];
+
+        // Simple LCS
+        const matrix = [];
+        for (let i = 0; i <= oldLines.length; i++) {
+            matrix[i] = new Array(newLines.length + 1).fill(0);
+        }
+
+        for (let i = 1; i <= oldLines.length; i++) {
+            for (let j = 1; j <= newLines.length; j++) {
+                if (oldLines[i - 1] === newLines[j - 1]) {
+                    matrix[i][j] = matrix[i - 1][j - 1] + 1;
+                } else {
+                    matrix[i][j] = Math.max(matrix[i - 1][j], matrix[i][j - 1]);
+                }
+            }
+        }
+
+        let i = oldLines.length;
+        let j = newLines.length;
+        const diffs = [];
+
+        while (i > 0 || j > 0) {
+            if (i > 0 && j > 0 && oldLines[i - 1] === newLines[j - 1]) {
+                diffs.unshift({ type: 'same', content: oldLines[i - 1] });
+                i--;
+                j--;
+            } else if (j > 0 && (i === 0 || matrix[i][j - 1] >= matrix[i - 1][j])) {
+                diffs.unshift({ type: 'added', content: newLines[j - 1] });
+                j--;
+            } else {
+                diffs.unshift({ type: 'removed', content: oldLines[i - 1] });
+                i--;
+            }
+        }
+    }
+
+    // Character-level diff for similar lines
+    function getCharDiff(oldStr, newStr) {
+        const oldChars = oldStr.split('');
+        const newChars = newStr.split('');
+        
+        // Simple LCS for characters
+        const matrix = [];
+        for (let i = 0; i <= oldChars.length; i++) {
+            matrix[i] = new Array(newChars.length + 1).fill(0);
+        }
+
+        for (let i = 1; i <= oldChars.length; i++) {
+            for (let j = 1; j <= newChars.length; j++) {
+                if (oldChars[i - 1] === newChars[j - 1]) {
+                    matrix[i][j] = matrix[i - 1][j - 1] + 1;
+                } else {
+                    matrix[i][j] = Math.max(matrix[i - 1][j], matrix[i][j - 1]);
+                }
+            }
+        }
+
+        let i = oldChars.length;
+        let j = newChars.length;
+        const charDiffs = [];
+
+        while (i > 0 || j > 0) {
+            if (i > 0 && j > 0 && oldChars[i - 1] === newChars[j - 1]) {
+                charDiffs.unshift({ type: 'same', char: oldChars[i - 1] });
+                i--;
+                j--;
+            } else if (j > 0 && (i === 0 || matrix[i][j - 1] >= matrix[i - 1][j])) {
+                charDiffs.unshift({ type: 'added', char: newChars[j - 1] });
+                j--;
+            } else {
+                charDiffs.unshift({ type: 'removed', char: oldChars[i - 1] });
+                i--;
+            }
+        }
+        return charDiffs;
+    }
+
+    // Check if two strings are similar (>70% match)
+    function areSimilar(str1, str2) {
+        if (!str1 || !str2) return false;
+        const maxLen = Math.max(str1.length, str2.length);
+        if (maxLen === 0) return true;
+        
+        let matches = 0;
+        const minLen = Math.min(str1.length, str2.length);
+        for (let i = 0; i < minLen; i++) {
+            if (str1[i] === str2[i]) matches++;
+        }
+        return (matches / maxLen) > 0.7;
+    }
+
+    // Render character diff with inline highlighting
+    function renderCharDiff(charDiffs, isOldVersion) {
+        let html = '';
+        charDiffs.forEach(diff => {
+            const char = escapeHtml(diff.char);
+            if (diff.type === 'same') {
+                html += char;
+            } else if (diff.type === 'added' && !isOldVersion) {
+                html += `<span style="background-color:#a6f3a6;font-weight:bold;">${char}</span>`;
+            } else if (diff.type === 'removed' && isOldVersion) {
+                html += `<span style="background-color:#f8b4b4;font-weight:bold;">${char}</span>`;
+            }
+        });
+        return html;
+    }
+
+    function diffLines(oldText, newText) {
+        // Line based diff
+        const oldLines = oldText ? oldText.split(/\r?\n/) : [];
+        const newLines = newText ? newText.split(/\r?\n/) : [];
+
+        // Simple LCS
+        const matrix = [];
+        for (let i = 0; i <= oldLines.length; i++) {
+            matrix[i] = new Array(newLines.length + 1).fill(0);
+        }
+
+        for (let i = 1; i <= oldLines.length; i++) {
+            for (let j = 1; j <= newLines.length; j++) {
+                if (oldLines[i - 1] === newLines[j - 1]) {
+                    matrix[i][j] = matrix[i - 1][j - 1] + 1;
+                } else {
+                    matrix[i][j] = Math.max(matrix[i - 1][j], matrix[i][j - 1]);
+                }
+            }
+        }
+
+        let i = oldLines.length;
+        let j = newLines.length;
+        const diffs = [];
+
+        while (i > 0 || j > 0) {
+            if (i > 0 && j > 0 && oldLines[i - 1] === newLines[j - 1]) {
+                diffs.unshift({ type: 'same', content: oldLines[i - 1] });
+                i--;
+                j--;
+            } else if (j > 0 && (i === 0 || matrix[i][j - 1] >= matrix[i - 1][j])) {
+                // Check if this is a modification (similar lines)
+                if (i > 0 && areSimilar(oldLines[i - 1], newLines[j - 1])) {
+                    const charDiff = getCharDiff(oldLines[i - 1], newLines[j - 1]);
+                    diffs.unshift({ 
+                        type: 'modified', 
+                        oldContent: oldLines[i - 1],
+                        newContent: newLines[j - 1],
+                        charDiff: charDiff
+                    });
+                    i--;
+                    j--;
+                } else {
+                    diffs.unshift({ type: 'added', content: newLines[j - 1] });
+                    j--;
+                }
+            } else {
+                diffs.unshift({ type: 'removed', content: oldLines[i - 1] });
+                i--;
+            }
+        }
+        return diffs;
+    }
+
+    // --- Main Application Logic ---
+    
+    document.getElementById('compareBtn').addEventListener('click', async () => {
+        const newFile = document.getElementById('newFile').files[0];
+        const oldFile = document.getElementById('oldFile').files[0];
+        
+        if (!newFile || !oldFile) {
+            alert("Please select both New and Old XML files.");
+            return;
+        }
+
+        // Read Files
+        const readFile = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsText(file);
+        });
+
+        try {
+            const [newContent, oldContent] = await Promise.all([
+                readFile(newFile),
+                readFile(oldFile)
+            ]);
+
+            const newProcedures = parseProcedures(newContent);
+            const oldProcedures = parseProcedures(oldContent);
+            
+            // Store procedures data globally for FormItems feature
+            currentProceduresData = {
+                newProcedures: newProcedures,
+                oldProcedures: oldProcedures
+            };
+            
+            // Use embedded list
+            const inUseList = DEFAULT_IN_USE;
+            
+            const allNames = new Set([...Object.keys(newProcedures), ...Object.keys(oldProcedures)]);
+            const sortedNames = Array.from(allNames).sort();
+
+            const normalize = (str) => (str || '').replace(/\r\n/g, '\n');
+
+            let html = `<div class="stats">Total Procedures Found: ${allNames.size}</div>`;
+
+            sortedNames.forEach(name => {
+                const newVal = newProcedures[name];
+                const oldVal = oldProcedures[name];
+                const isInUse = inUseList.includes(name);
+
+                let status = 'same';
+                if (!oldVal && newVal) status = 'new';
+                else if (oldVal && !newVal) status = 'deleted';
+                else if (normalize(oldVal) !== normalize(newVal)) status = 'changed';
+
+                // Skip Content for Same
+                if (status === 'same') {
+                    html += `<div class="procedure-card">
+                        <div class="row header-row">
+                            <span class="name">
+                                ${escapeHtml(name)}
+                                <button class="copy-name-btn" onclick="handleCopy(event, '${name.replace(/'/g, "\\'")}')">Copy</button>
+                                <button class="formitems-btn" onclick="showFormItems(event, '${name.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">FormItems</button>
+                                <button class="compare-formitem-btn" onclick="showCompareFormItem(event, '${name.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">Compare</button>
+                            </span>
+                            <div class="badges">`;
+                    if (isInUse) html += `<span class="badge inuse">In Use</span>`;
+                    html += `</div></div></div>`;
+                    return;
+                }
+
+                // Render Card
+                html += `<div class="procedure-card">
+                    <details>
+                        <summary class="row">
+                            <span class="name">
+                                ${escapeHtml(name)}
+                                <button class="copy-name-btn" onclick="handleCopy(event, '${name.replace(/'/g, "\\'")}')">Copy</button>
+                                <button class="formitems-btn" onclick="showFormItems(event, '${name.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">FormItems</button>
+                                <button class="compare-formitem-btn" onclick="showCompareFormItem(event, '${name.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">Compare</button>
+                            </span>
+                            <div class="badges">`;
+                
+                if (status === 'changed') html += `<span class="badge changed">Changed</span>`;
+                if (status === 'new') html += `<span class="badge new">New</span>`;
+                if (status === 'deleted') html += `<span class="badge deleted">Deleted</span>`;
+                if (isInUse) html += `<span class="badge inuse">In Use</span>`;
+                
+                html += `</div></summary>
+                        <div class="content-container">`;
+
+                // Render Diff/Content
+                let leftHtml = '';
+                let rightHtml = '';
+                let leftFiCount = 0;
+                let rightFiCount = 0;
+
+                const tagRegex = /<FormItem\s/i;
+
+                if (status === 'new') {
+                     const lines = (newVal || '').split(/\r?\n/);
+                     lines.forEach(line => {
+                         let prefix = '';
+                         if (tagRegex.test(line)) {
+                             leftFiCount++;
+                             prefix = `<span style="color:#2563eb;font-weight:bold;margin-right:4px;">[${leftFiCount}]</span>`;
+                         }
+                         leftHtml += `<div class="line bg-added">${prefix}${escapeHtml(line)}</div>`;
+                         rightHtml += `<div class="line bg-empty"></div>`;
+                     });
+                } else if (status === 'deleted') {
+                     const lines = (oldVal || '').split(/\r?\n/);
+                     lines.forEach(line => {
+                         let prefix = '';
+                         if (tagRegex.test(line)) {
+                             rightFiCount++;
+                             prefix = `<span style="color:#991b1b;font-weight:bold;margin-right:4px;">[${rightFiCount}]</span>`;
+                         }
+                         leftHtml += `<div class="line bg-empty"></div>`;
+                         rightHtml += `<div class="line bg-removed">${prefix}${escapeHtml(line)}</div>`;
+                     });
+                } else {
+                    const diffs = diffLines(oldVal || '', newVal || '');
+                    diffs.forEach(part => {
+                        if (part.type === 'modified') {
+                            let leftPrefix = '';
+                            let rightPrefix = '';
+                            
+                            if (tagRegex.test(part.newContent)) {
+                                leftFiCount++;
+                                leftPrefix = `<span style="color:#2563eb;font-weight:bold;margin-right:4px;">[${leftFiCount}]</span>`;
+                            }
+                            if (tagRegex.test(part.oldContent)) {
+                                rightFiCount++;
+                                rightPrefix = `<span style="color:#991b1b;font-weight:bold;margin-right:4px;">[${rightFiCount}]</span>`;
+                            }
+
+                            const leftContent = renderCharDiff(part.charDiff, false);
+                            const rightContent = renderCharDiff(part.charDiff, true);
+                            
+                            leftHtml += `<div class="line bg-added">${leftPrefix}${leftContent}</div>`;
+                            rightHtml += `<div class="line bg-removed">${rightPrefix}${rightContent}</div>`;
+                        } else {
+                            const leftContent = part.type === 'removed' ? '' : part.content;
+                            const rightContent = part.type === 'added' ? '' : part.content;
+
+                            let leftClass = 'line'; 
+                            let rightClass = 'line';
+                            let leftPrefix = '';
+                            let rightPrefix = '';
+                            
+                            if (part.type === 'same' || part.type === 'added') {
+                                if (tagRegex.test(leftContent)) {
+                                    leftFiCount++;
+                                    leftPrefix = `<span style="color:#2563eb;font-weight:bold;margin-right:4px;">[${leftFiCount}]</span>`;
+                                }
+                            }
+                            if (part.type === 'same' || part.type === 'removed') {
+                                if (tagRegex.test(rightContent)) {
+                                    rightFiCount++;
+                                    rightPrefix = `<span style="color:#991b1b;font-weight:bold;margin-right:4px;">[${rightFiCount}]</span>`;
+                                }
+                            }
+                            
+                            if (part.type === 'added') leftClass += ' bg-added';
+                            if (part.type === 'removed') rightClass += ' bg-removed';
+                            if (part.type === 'removed') leftClass += ' bg-empty';
+                            if (part.type === 'added') rightClass += ' bg-empty';
+                            if (part.type === 'same') { leftClass += ' diff-same'; rightClass += ' diff-same'; }
+
+                            leftHtml += `<div class="${leftClass}">${leftPrefix}${escapeHtml(leftContent)}</div>`;
+                            rightHtml += `<div class="${rightClass}">${rightPrefix}${escapeHtml(rightContent)}</div>`;
+                        }
+                    });
+                }
+
+                html += `<div class="split-col">
+                            <div class="col-header">New / Current (Left)</div>
+                            <div class="lines-wrapper">${leftHtml}</div>
+                        </div>
+                        <div class="split-col">
+                            <div class="col-header">Old (Right)</div>
+                            <div class="lines-wrapper">${rightHtml}</div>
+                        </div>
+                    </div><!-- end content-container -->
+                </details>
+                </div>`;
+            });
+
+            document.getElementById('output').innerHTML = html;
+            
+            // Re-apply sync scrolling for newly added elements
+            setupSyncScrolling();
+
+        } catch(err) {
+            console.error(err);
+            alert("An error occurred processing the files. Check console for details.");
+        }
+    });
+
+    function setupSyncScrolling() {
+        const containers = document.querySelectorAll('.content-container');
+        containers.forEach(container => {
+            const cols = container.querySelectorAll('.split-col');
+            if (cols.length !== 2) return;
+            
+            const [col1, col2] = cols;
+            let isSyncingLeft = false;
+            let isSyncingRight = false;
+
+            col1.addEventListener('scroll', function() {
+                if (!isSyncingLeft) {
+                    isSyncingRight = true;
+                    col2.scrollTop = this.scrollTop;
+                    col2.scrollLeft = this.scrollLeft;
+                }
+                isSyncingLeft = false;
+            });
+
+            col2.addEventListener('scroll', function() {
+                if (!isSyncingRight) {
+                    isSyncingLeft = true;
+                    col1.scrollTop = this.scrollTop;
+                    col1.scrollLeft = this.scrollLeft;
+                }
+                isSyncingRight = false;
+            });
+        });
+    }
+
+    // --- Tab Switching Function ---
+    function switchTab(tabName) {
+        // Remove active class from all tabs and tab contents
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to selected tab and content
+        event.target.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+    }
+
+    // --- All Procedures Tab Logic ---
+    document.getElementById('loadProceduresBtn').addEventListener('click', async () => {
+        const xmlFile = document.getElementById('xmlFile').files[0];
+        
+        if (!xmlFile) {
+            alert("Please select an XML file.");
+            return;
+        }
+
+        // Read File
+        const readFile = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsText(file);
+        });
+
+        try {
+            const content = await readFile(xmlFile);
+            
+            // Get selected mode
+            const mode = document.querySelector('input[name="procMode"]:checked').value;
+            const varName = mode + "Procedures";
+
+            // Extract all procedure names using regex to match <OriginProcedure pName="...">
+            const regex = /<OriginProcedure pName="([^"]+)"/g;
+            const procedureNames = [];
+            let match;
+            
+            while ((match = regex.exec(content)) !== null) {
+                procedureNames.push(match[1]);
+            }
+
+            // Display procedures in PHP array format
+            let phpCode = `<span class="php-var">$this</span>-><span class="php-const">${varName}</span> = [\n`;
+            
+            procedureNames.forEach((name, index) => {
+                phpCode += `            <span class="php-index">${index}</span>  <span class="php-arrow">=></span> <span class="php-string">"${escapeHtml(name)}"</span>,\n`;
+            });
+            
+            phpCode += `];`;
+
+            let html = `<div class="stats">Total Procedures: ${procedureNames.length}</div>`;
+            html += `<button class="copy-btn" onclick="copyToClipboard()">Copy to Clipboard</button>`;
+            html += `<div class="procedure-code" id="codeContent">${phpCode}</div>`;
+            
+            document.getElementById('proceduresOutput').innerHTML = html;
+
+        } catch(err) {
+            console.error(err);
+            alert("An error occurred processing the file. Check console for details.");
+        }
+    });
+
+    function copyToClipboard() {
+        const codeElement = document.getElementById('codeContent');
+        const text = codeElement.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Copied to clipboard!');
+        });
+    }
+
+
+
+    function handleCopy(event, text) {
+        event.stopPropagation();
+        event.preventDefault();
+        const btn = event.currentTarget;
+        
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = 'Copied!';
+            btn.classList.add('copied');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('copied');
+            }, 1500);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            alert('Failed to copy to clipboard');
+        });
+    }
+
+    // Global variable to store current procedures data
+    let currentProceduresData = {};
+
+    // Function to extract FormItem subjects and required status from XML content
+    function extractFormItemSubjects(xmlContent) {
+        const formItems = [];
+        
+        // Match FormItem blocks and extract display-subject and required attributes
+        // Pattern: <FormItem ...required="yes/no"...><Subject display-subject="..."...>
+        const formItemRegex = /<FormItem\s+[^>]*>/gi;
+        let formItemMatch;
+        
+        while ((formItemMatch = formItemRegex.exec(xmlContent)) !== null) {
+            const formItemTag = formItemMatch[0];
+            const startPos = formItemMatch.index;
+            
+            // Extract required attribute from FormItem tag
+            const requiredMatch = formItemTag.match(/required="([^"]*)"/i);
+            const isRequired = requiredMatch && requiredMatch[1] === 'yes';
+            
+            // Find the Subject tag within this FormItem
+            // Look ahead from current position to find the display-subject
+            const remainingContent = xmlContent.substring(startPos);
+            const subjectMatch = remainingContent.match(/<Subject[^>]*display-subject="([^"]+)"[^>]*>/i);
+            
+            if (subjectMatch) {
+                const displaySubject = subjectMatch[1];
+                // Check if this subject is already in the list (avoid duplicates)
+                const exists = formItems.some(item => item.subject === displaySubject);
+                if (!exists) {
+                    formItems.push({
+                        subject: displaySubject,
+                        required: isRequired
+                    });
+                }
+            }
+        }
+        
+        return formItems;
+    }
+
+    // Function to show FormItems modal
+    function showFormItems(event, procedureName) {
+        event.stopPropagation();
+        event.preventDefault();
+        
+        // Extract FormItems from both versions
+        const newProcedureContent = currentProceduresData.newProcedures?.[procedureName];
+        const oldProcedureContent = currentProceduresData.oldProcedures?.[procedureName];
+        
+        if (!newProcedureContent && !oldProcedureContent) {
+            alert('No data found for this procedure');
+            return;
+        }
+        
+        // Extract FormItem subjects from both versions
+        const newFormItems = newProcedureContent ? extractFormItemSubjects(newProcedureContent) : [];
+        const oldFormItems = oldProcedureContent ? extractFormItemSubjects(oldProcedureContent) : [];
+        
+        if (newFormItems.length === 0 && oldFormItems.length === 0) {
+            alert('No FormItems found in this procedure');
+            return;
+        }
+        
+        // Create modal
+        let modal = document.getElementById('formItemsModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'formItemsModal';
+            modal.className = 'modal';
+            document.body.appendChild(modal);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+        
+        // Compare the two lists to find differences (comparing by subject)
+        const newSubjects = new Set(newFormItems.map(item => item.subject));
+        const oldSubjects = new Set(oldFormItems.map(item => item.subject));
+        const addedItems = newFormItems.filter(item => !oldSubjects.has(item.subject));
+        const removedItems = oldFormItems.filter(item => !newSubjects.has(item.subject));
+        
+        // Build list HTML for each version with highlighting
+        const buildListHtml = (formItems, isNew) => {
+            if (formItems.length === 0) {
+                return '<div class="stats" style="color: #999; font-style: italic;">No FormItems</div>';
+            }
+            const compareSet = isNew ? oldSubjects : newSubjects;
+            let html = '<ul class="formitem-list">';
+            formItems.forEach((item, index) => {
+                const isInOther = compareSet.has(item.subject);
+                const cssClass = isInOther ? 'item-same' : (isNew ? 'item-added' : 'item-removed');
+                const requiredBadge = item.required ? '<span class="required-badge">Required</span>' : '';
+                html += `<li class="${cssClass}">
+                    <span class="formitem-index">${index}</span>
+                    <span>${escapeHtml(item.subject)}${requiredBadge}</span>
+                </li>`;
+            });
+            html += '</ul>';
+            return html;
+        };
+        
+        // Create plain text list for copying
+        const createCopyText = (formItems) => {
+            return formItems.map((item, index) => `${index + 1}. ${item}`).join('\n');
+        };
+        
+        // Build diff summary HTML
+        const buildDiffSummary = () => {
+            if (addedItems.length === 0 && removedItems.length === 0) {
+                return '<div class="diff-summary"><h3>Changes Summary</h3><div style="color: #16a34a; font-weight: 600;">✓ No differences - Both versions are identical</div></div>';
+            }
+            
+            let html = '<div class="diff-summary"><h3>Changes Summary</h3>';
+            
+            if (addedItems.length > 0) {
+                html += `<div class="diff-section added">
+                    <h4>✓ Added in New Version <span class="badge-count">${addedItems.length}</span></h4>
+                    <ul class="diff-list">`;
+                addedItems.forEach((item, idx) => {
+                    const requiredBadge = item.required ? '<span class="required-badge">Required</span>' : '';
+                    html += `<li>${idx}. ${escapeHtml(item.subject)}${requiredBadge}</li>`;
+                });
+                html += '</ul></div>';
+            }
+            
+            if (removedItems.length > 0) {
+                html += `<div class="diff-section removed">
+                    <h4>✗ Removed from Old Version <span class="badge-count">${removedItems.length}</span></h4>
+                    <ul class="diff-list">`;
+                removedItems.forEach((item, idx) => {
+                    const requiredBadge = item.required ? '<span class="required-badge">Required</span>' : '';
+                    html += `<li>${idx}. ${escapeHtml(item.subject)}${requiredBadge}</li>`;
+                });
+                html += '</ul></div>';
+            }
+            
+            html += '</div>';
+            return html;
+        };
+        
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>FormItems: ${escapeHtml(procedureName)}</h2>
+                    <button class="modal-close" onclick="closeFormItemsModal()">Close</button>
+                </div>
+                <div class="formitem-search">
+                    <label>🔍 Search FormItem by Subject</label>
+                    <input type="text" id="formitemSearchInput" placeholder="Enter FormItem subject to find its index..." />
+                    <div class="search-result" id="searchResult">
+                        <div class="search-result-item">
+                            <div class="search-result-version">
+                                <strong>New Version</strong>
+                                <div class="index-number" id="newVersionIndex">-</div>
+                            </div>
+                            <div class="search-result-version">
+                                <strong>Old Version</strong>
+                                <div class="index-number" id="oldVersionIndex">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="formitems-comparison">
+                    <div class="formitems-column">
+                        <div class="formitems-column-header">
+                            <span>New (${newFormItems.length} items)</span>
+                            <button class="copy-list-btn" onclick="copyFormItemsList(event, 'new', '${procedureName.replace(/'/g, "\\'")}')">Copy</button>
+                        </div>
+                        ${buildListHtml(newFormItems, true)}
+                    </div>
+                    <div class="formitems-column">
+                        <div class="formitems-column-header">
+                            <span>Old (${oldFormItems.length} items)</span>
+                            <button class="copy-list-btn" onclick="copyFormItemsList(event, 'old', '${procedureName.replace(/'/g, "\\'")}')">Copy</button>
+                        </div>
+                        ${buildListHtml(oldFormItems, false)}
+                    </div>
+                </div>
+                ${buildDiffSummary()}
+            </div>
+        `;
+        
+        modal.classList.add('active');
+        
+        // Setup search functionality
+        const searchInput = document.getElementById('formitemSearchInput');
+        const searchResult = document.getElementById('searchResult');
+        const newVersionIndexEl = document.getElementById('newVersionIndex');
+        const oldVersionIndexEl = document.getElementById('oldVersionIndex');
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.trim();
+                
+                if (searchTerm === '') {
+                    searchResult.classList.remove('active');
+                    return;
+                }
+                
+                // Search in both versions
+                const newIndex = newFormItems.findIndex(item => 
+                    item.subject.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                const oldIndex = oldFormItems.findIndex(item => 
+                    item.subject.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                
+                // Display results
+                searchResult.classList.add('active');
+                
+                // Update New Version result
+                const newVersionDiv = newVersionIndexEl.parentElement;
+                if (newIndex !== -1) {
+                    newVersionIndexEl.textContent = newIndex;
+                    newVersionDiv.classList.remove('not-found');
+                } else {
+                    newVersionIndexEl.textContent = 'Not Found';
+                    newVersionDiv.classList.add('not-found');
+                }
+                
+                // Update Old Version result
+                const oldVersionDiv = oldVersionIndexEl.parentElement;
+                if (oldIndex !== -1) {
+                    oldVersionIndexEl.textContent = oldIndex;
+                    oldVersionDiv.classList.remove('not-found');
+                } else {
+                    oldVersionIndexEl.textContent = 'Not Found';
+                    oldVersionDiv.classList.add('not-found');
+                }
+            });
+        }
+    }
+
+    // Function to copy FormItems list to clipboard
+    function copyFormItemsList(event, version, procedureName) {
+        event.stopPropagation();
+        const btn = event.currentTarget;
+        
+        // Get the FormItems for the specified version
+        const formItems = version === 'new' 
+            ? (currentProceduresData.newProcedures?.[procedureName] ? extractFormItemSubjects(currentProceduresData.newProcedures[procedureName]) : [])
+            : (currentProceduresData.oldProcedures?.[procedureName] ? extractFormItemSubjects(currentProceduresData.oldProcedures[procedureName]) : []);
+        
+        if (formItems.length === 0) {
+            alert('No FormItems to copy');
+            return;
+        }
+        
+        // Create formatted text
+        const text = formItems.map((item, index) => {
+            const requiredTag = item.required ? ' [Required]' : '';
+            return `${index}. ${item.subject}${requiredTag}`;
+        }).join('\n');
+        
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = 'Copied!';
+            btn.classList.add('copied');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('copied');
+            }, 1500);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            alert('Failed to copy to clipboard');
+        });
+    }
+
+    // Function to close FormItems modal
+    function closeFormItemsModal() {
+        const modal = document.getElementById('formItemsModal');
+        if (modal) {
+            modal.classList.remove('active');
+        }
+    }
+
+    // Function to show Compare FormItem modal
+    function showCompareFormItem(event, procedureName) {
+        event.stopPropagation();
+        event.preventDefault();
+        
+        // Get procedure content from both versions
+        const newContent = currentProceduresData.newProcedures?.[procedureName];
+        const oldContent = currentProceduresData.oldProcedures?.[procedureName];
+        
+        if (!newContent && !oldContent) {
+            alert('No data found for this procedure');
+            return;
+        }
+        
+        // Extract all FormItems from both versions
+        const newFormItems = newContent ? extractFormItemsWithXML(newContent) : [];
+        const oldFormItems = oldContent ? extractFormItemsWithXML(oldContent) : [];
+        
+        // Create maps for easy lookup
+        const newMap = new Map(newFormItems.map(item => [item.subject, item.xml]));
+        const oldMap = new Map(oldFormItems.map(item => [item.subject, item.xml]));
+        
+        // Find all subjects
+        const allSubjects = new Set([...newMap.keys(), ...oldMap.keys()]);
+        
+        // Categorize changes
+        const changes = [];
+        allSubjects.forEach(subject => {
+            const newXml = newMap.get(subject);
+            const oldXml = oldMap.get(subject);
+            
+            if (!oldXml) {
+                // Added
+                changes.push({ subject, status: 'added', newXml, oldXml: null });
+            } else if (!newXml) {
+                // Removed
+                changes.push({ subject, status: 'removed', newXml: null, oldXml });
+            } else if (newXml !== oldXml) {
+                // Changed
+                changes.push({ subject, status: 'changed', newXml, oldXml });
+            }
+        });
+        
+        if (changes.length === 0) {
+            alert('No changes found in FormItems between versions');
+            return;
+        }
+        
+        // Create modal
+        let modal = document.getElementById('compareFormItemModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'compareFormItemModal';
+            modal.className = 'modal';
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+        
+        // Build HTML for changes
+        let changesHtml = '';
+        changes.forEach((change, index) => {
+            const statusColor = change.status === 'added' ? '#16a34a' : 
+                               change.status === 'removed' ? '#dc2626' : '#f59e0b';
+            const statusText = change.status === 'added' ? '✓ Added' : 
+                              change.status === 'removed' ? '✗ Removed' : '⚡ Changed';
+            
+            let sideBySideHtml = '';
+            
+            if (change.status === 'changed') {
+                // For changed items, show side-by-side with line highlighting
+                sideBySideHtml = generateSideBySideDiff(change.oldXml, change.newXml);
+            } else if (change.status === 'added') {
+                // Show only new version on the right
+                const lines = (change.newXml || '').split('\n');
+                sideBySideHtml = `
+                    <div style="display: flex; gap: 0;">
+                        <div style="flex: 1; border-right: 1px solid #e5e7eb; background: #f9fafb;">
+                            <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #dc2626;">Old Version</h4>
+                            <div style="padding: 15px; font-family: monospace; font-size: 0.9em; color: #999;">
+                                (Not found)
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #16a34a;">New Version</h4>
+                            <div style="font-family: monospace; font-size: 0.9em;">
+                                ${lines.map(line => `<div style="background: #d4edda; padding: 2px 8px; margin: 1px 0;">${escapeHtml(line)}</div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Show only old version on the left
+                const lines = (change.oldXml || '').split('\n');
+                sideBySideHtml = `
+                    <div style="display: flex; gap: 0;">
+                        <div style="flex: 1; border-right: 1px solid #e5e7eb;">
+                            <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #dc2626;">Old Version</h4>
+                            <div style="font-family: monospace; font-size: 0.9em;">
+                                ${lines.map(line => `<div style="background: #f8d7da; padding: 2px 8px; margin: 1px 0;">${escapeHtml(line)}</div>`).join('')}
+                            </div>
+                        </div>
+                        <div style="flex: 1; background: #f9fafb;">
+                            <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #16a34a;">New Version</h4>
+                            <div style="padding: 15px; font-family: monospace; font-size: 0.9em; color: #999;">
+                                (Not found)
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            changesHtml += `
+                <div style="margin-bottom: 30px; border: 2px solid ${statusColor}; border-radius: 8px; overflow: hidden;">
+                    <div style="background: ${statusColor}; color: white; padding: 10px; font-weight: 600;">
+                        ${statusText}: ${escapeHtml(change.subject)}
+                    </div>
+                    ${sideBySideHtml}
+                </div>
+            `;
+        });
+        
+        modal.innerHTML = `
+            <div class="modal-content" style="max-width: 1400px;">
+                <div class="modal-header">
+                    <h2>Compare FormItems: ${escapeHtml(procedureName)}</h2>
+                    <button class="modal-close" onclick="closeCompareFormItemModal()">Close</button>
+                </div>
+                <div style="margin-bottom: 15px; padding: 10px; background: #f9fafb; border-radius: 6px;">
+                    <strong>Found ${changes.length} FormItem(s) with changes:</strong>
+                    ${changes.filter(c => c.status === 'added').length} added, 
+                    ${changes.filter(c => c.status === 'removed').length} removed, 
+                    ${changes.filter(c => c.status === 'changed').length} changed
+                </div>
+                <div style="max-height: 70vh; overflow-y: auto;">
+                    ${changesHtml}
+                </div>
+            </div>
+        `;
+        
+        modal.classList.add('active');
+    }
+
+    // Function to close Compare FormItem modal
+    function closeCompareFormItemModal() {
+        const modal = document.getElementById('compareFormItemModal');
+        if (modal) {
+            modal.classList.remove('active');
+        }
+    }
+
+    // Helper function to generate side-by-side diff
+    function generateSideBySideDiff(oldText, newText) {
+        const oldLines = oldText.split('\n');
+        const newLines = newText.split('\n');
+        
+        // Simple LCS-based diff algorithm
+        const lcs = computeLCS(oldLines, newLines);
+        const diff = buildDiff(oldLines, newLines, lcs);
+        
+        // Separate into old and new side
+        let oldHtml = '';
+        let newHtml = '';
+        
+        diff.forEach(item => {
+            if (item.type === 'same') {
+                // Same line appears on both sides
+                oldHtml += `<div style="background: #f9fafb; padding: 2px 8px; margin: 1px 0;">${escapeHtml(item.line)}</div>`;
+                newHtml += `<div style="background: #f9fafb; padding: 2px 8px; margin: 1px 0;">${escapeHtml(item.line)}</div>`;
+            } else if (item.type === 'added') {
+                // Added line only on new side, empty on old side
+                oldHtml += `<div style="background: #fef2f2; padding: 2px 8px; margin: 1px 0; color: #ccc;">&nbsp;</div>`;
+                newHtml += `<div style="background: #d4edda; padding: 2px 8px; margin: 1px 0;">${escapeHtml(item.line)}</div>`;
+            } else if (item.type === 'removed') {
+                // Removed line only on old side, empty on new side
+                oldHtml += `<div style="background: #f8d7da; padding: 2px 8px; margin: 1px 0;">${escapeHtml(item.line)}</div>`;
+                newHtml += `<div style="background: #ecfdf5; padding: 2px 8px; margin: 1px 0; color: #ccc;">&nbsp;</div>`;
+            }
+        });
+        
+        // Generate unique IDs for scroll sync
+        const uniqueId = 'diff_' + Math.random().toString(36).substr(2, 9);
+        const oldId = uniqueId + '_old';
+        const newId = uniqueId + '_new';
+        
+        // Add scroll sync script
+        setTimeout(() => {
+            const oldDiv = document.getElementById(oldId);
+            const newDiv = document.getElementById(newId);
+            
+            if (oldDiv && newDiv) {
+                let isOldScrolling = false;
+                let isNewScrolling = false;
+                
+                oldDiv.addEventListener('scroll', () => {
+                    if (!isNewScrolling) {
+                        isOldScrolling = true;
+                        newDiv.scrollTop = oldDiv.scrollTop;
+                        newDiv.scrollLeft = oldDiv.scrollLeft;
+                        setTimeout(() => { isOldScrolling = false; }, 10);
+                    }
+                });
+                
+                newDiv.addEventListener('scroll', () => {
+                    if (!isOldScrolling) {
+                        isNewScrolling = true;
+                        oldDiv.scrollTop = newDiv.scrollTop;
+                        oldDiv.scrollLeft = newDiv.scrollLeft;
+                        setTimeout(() => { isNewScrolling = false; }, 10);
+                    }
+                });
+            }
+        }, 100);
+        
+        return `
+            <div style="display: flex; gap: 0;">
+                <div id="${oldId}" style="flex: 1; border-right: 1px solid #e5e7eb; max-height: 500px; overflow: auto;">
+                    <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #dc2626; position: sticky; top: 0; left: 0; z-index: 10;">Old Version</h4>
+                    <div style="font-family: monospace; font-size: 0.9em; white-space: pre;">
+                        ${oldHtml}
+                    </div>
+                </div>
+                <div id="${newId}" style="flex: 1; max-height: 500px; overflow: auto;">
+                    <h4 style="background: #f1f5f9; margin: 0; padding: 10px; color: #16a34a; position: sticky; top: 0; left: 0; z-index: 10;">New Version</h4>
+                    <div style="font-family: monospace; font-size: 0.9em; white-space: pre;">
+                        ${newHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Compute Longest Common Subsequence
+    function computeLCS(arr1, arr2) {
+        const m = arr1.length;
+        const n = arr2.length;
+        const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+        
+        for (let i = 1; i <= m; i++) {
+            for (let j = 1; j <= n; j++) {
+                if (arr1[i - 1] === arr2[j - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        
+        // Backtrack to find LCS
+        const lcs = [];
+        let i = m, j = n;
+        while (i > 0 && j > 0) {
+            if (arr1[i - 1] === arr2[j - 1]) {
+                lcs.unshift({ oldIndex: i - 1, newIndex: j - 1 });
+                i--;
+                j--;
+            } else if (dp[i - 1][j] > dp[i][j - 1]) {
+                i--;
+            } else {
+                j--;
+            }
+        }
+        
+        return lcs;
+    }
+
+    // Build diff from LCS
+    function buildDiff(oldLines, newLines, lcs) {
+        const diff = [];
+        let oldIndex = 0;
+        let newIndex = 0;
+        
+        lcs.forEach(match => {
+            // Add removed lines
+            while (oldIndex < match.oldIndex) {
+                diff.push({ type: 'removed', line: oldLines[oldIndex] });
+                oldIndex++;
+            }
+            
+            // Add added lines
+            while (newIndex < match.newIndex) {
+                diff.push({ type: 'added', line: newLines[newIndex] });
+                newIndex++;
+            }
+            
+            // Add unchanged line
+            diff.push({ type: 'same', line: oldLines[oldIndex] });
+            oldIndex++;
+            newIndex++;
+        });
+        
+        // Add remaining removed lines
+        while (oldIndex < oldLines.length) {
+            diff.push({ type: 'removed', line: oldLines[oldIndex] });
+            oldIndex++;
+        }
+        
+        // Add remaining added lines
+        while (newIndex < newLines.length) {
+            diff.push({ type: 'added', line: newLines[newIndex] });
+            newIndex++;
+        }
+        
+        return diff;
+    }
+
+    // Helper function to extract FormItems with their XML
+    function extractFormItemsWithXML(xmlContent) {
+        const items = [];
+        
+        // Match all FormItem blocks
+        const formItemRegex = /<FormItem\s+[^>]*>[\s\S]*?<\/FormItem>/gi;
+        const matches = xmlContent.match(formItemRegex);
+        
+        if (matches) {
+            matches.forEach(xml => {
+                // Extract display-subject from this FormItem
+                const subjectMatch = xml.match(/display-subject="([^"]+)"/i);
+                if (subjectMatch) {
+                    items.push({
+                        subject: subjectMatch[1],
+                        xml: xml
+                    });
+                }
+            });
+        }
+        
+        return items;
+    }
+
+</script>
+</body>
+</html>
